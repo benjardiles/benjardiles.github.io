@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Benjamín Ardiles, portafolio</title>
+<meta name="description" content="Portafolio web minimalista de Benjamín Ardiles, desarrollador full stack en Coquimbo, Chile. Página negra y sobria con acentos amarillos y un circuito de cinco pistas en movimiento en la portada, siete proyectos en lista, experiencia, tecnologías y contacto. Se lee en español o inglés con un selector. Sitio personal, currículum en línea.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a1a1a;--hondo:#121212;--ink:#f3f3f1;--soft:#adadab;--line:#383838;--oro:#f6c700}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--hondo)}
+body{margin:0;background:var(--hondo);color:var(--ink);font:400 17px/1.65 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,"Palatino Linotype",Palatino,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,54px)}p{margin:0;max-width:60ch;text-wrap:pretty}a{color:inherit}
+.band{padding:clamp(64px,9vw,128px) max(5vw,20px)}.in{max-width:1120px;margin:auto}
+.btn,button{font:500 16px/1.2 Mulish,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--oro);min-height:48px;padding:13px 26px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.btn:hover,button:hover{background:var(--oro);color:var(--hondo)}:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:30px;height:64px;padding:0 max(5vw,20px);background:#121212f2;font-size:16px;font-weight:500}
+nav a{text-decoration:none;padding:12px 0}nav a:hover{color:var(--oro)}nav a:first-child{font:400 20px Marcellus,serif;margin-right:auto;white-space:nowrap}
+#idioma{display:flex}#idioma button{border:0;min-width:44px;min-height:44px;padding:0;color:var(--soft)}#idioma button:hover{background:none;color:var(--ink)}#idioma [aria-pressed=true]{color:var(--oro);text-decoration:underline;text-underline-offset:7px}
+#inicio{position:relative;height:clamp(560px,calc(100svh - 64px),860px);display:grid;place-items:center;text-align:center;overflow:hidden}
+#pistas{position:absolute;inset:0;width:100%;height:100%;fill:none}#pistas .t{stroke:#3d3d3d;stroke-width:2}#pistas .s{stroke:var(--oro);stroke-width:2;stroke-linecap:round}#pistas circle{fill:var(--hondo);stroke:#6a6a6a;stroke-width:2;cursor:pointer}
+.hola{position:relative;padding:0 20px 20vh;pointer-events:none}.hola a{pointer-events:auto}h1{font-size:clamp(44px,8vw,96px);line-height:1.02}.hola p{font-size:clamp(18px,2vw,21px);line-height:1.5;margin:20px auto 32px;max-width:36ch}
+@media(max-width:640px){nav{gap:18px}nav a:nth-child(3),nav a:nth-child(4){display:none}}
+</style>
+<nav aria-label="Principal" data-en="Main"><a href="#inicio">Benjamín Ardiles</a><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#experiencia" data-en="Experience">Experiencia</a><a href="#contacto" data-en="Contact">Contacto</a><div id="idioma" role="group" aria-label="Idioma" data-en="Language"><button data-l="es" lang="es" aria-label="Español" aria-pressed="true">ES</button><button data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></nav>
+<header id="inicio"><svg id="pistas" aria-hidden="true"></svg>
+<div class="hola"><h1>Benjamín Ardiles</h1><p data-en="Full stack developer. I build systems and enjoy learning new things.">Desarrollador full stack. Construyo sistemas y me gusta aprender cosas nuevas.</p><a class="btn" href="#proyectos" data-en="View projects">Ver proyectos</a></div></header>
+
+<style>
+#proyectos h2{margin-bottom:clamp(28px,4vw,48px)}
+#lista{border-left:2px solid var(--line);margin-left:7px}
+#lista article{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 56px;padding:34px 0 38px 40px}#lista article+article{border-top:1px solid var(--line)}
+#lista article::before{content:"";position:absolute;left:-9px;top:43px;width:16px;height:16px;border-radius:50%;background:var(--hondo);border:2px solid #6a6a6a;transition:background .2s,border-color .2s}#lista article:hover::before,#lista article:first-child::before{background:var(--oro);border-color:var(--oro)}
+#lista h3{font-size:clamp(25px,3vw,34px)}#lista b{display:block;font-weight:500;color:var(--soft);margin-top:8px}#lista footer{color:var(--soft);font-size:16px;margin-top:12px}
+.ir{display:flex;gap:26px;margin-top:8px}.ir a{padding:10px 0;font-weight:600;text-decoration-color:var(--oro);text-decoration-thickness:2px;text-underline-offset:6px}.ir a:hover{color:var(--oro)}
+@media(max-width:800px){#lista article{grid-template-columns:minmax(0,1fr);padding:26px 0 30px 26px}#lista article::before{top:33px}}
+</style>
+<section class="band" id="proyectos"><div class="in"><h2 data-en="Projects">Proyectos</h2><div id="lista">
+<article><div><h3 data-en="Real-time traffic control">Control de tránsito en tiempo real</h3><b>Unidad Operativa de Control de Tránsito, 2026</b></div><div><p data-en="Microservices architecture and REST API that centralizes authentication, messaging, reports and geographic catalogs, with a real-time interface for operations teams.">Arquitectura de microservicios y API REST que centraliza autenticación, mensajería, reportes y catálogos geográficos, con interfaz en tiempo real para equipos operativos.</p><footer>NestJS, TypeORM, PostgreSQL/PostGIS, React, Vite, Socket.IO, Docker, Nginx</footer></div></article>
+<article><div><h3 data-en="Inventory and repair management">Gestión de inventario y reparaciones</h3><b>Cellbits, 2026</b></div><div><p data-en="Web platform with QR-based stock control, repair tracking and email notifications.">Plataforma web con control de stock por código QR, seguimiento de reparaciones y notificaciones por correo.</p><footer>React, Vite, Node.js, Express.js, SQLite, JWT</footer><p class="ir"><a href="https://www.cellbits.cl" data-en="Visit site">Ver sitio</a></p></div></article>
+<article><div><h3 data-en="Music band scheduling">Programación de banda musical</h3><b>Young Bridge, 2026</b></div><div><p data-en="Web app to manage availability, lineups and song lists, synced in real time.">Aplicación web para gestionar disponibilidad, formaciones y repertorio, con sincronización en tiempo real.</p><footer>JavaScript, Firebase, Firestore</footer></div></article>
+<article><div><h3 data-en="Support ticket management">Gestión de tickets de soporte</h3><b data-en="Evaluar.cl, internship, 2025">Evaluar.cl, práctica profesional, 2025</b></div><div><p data-en="Web platform to organize and track user requests.">Plataforma web para organizar y dar seguimiento a las solicitudes de los usuarios.</p><footer>React, Next.js, Express.js</footer></div></article>
+<article><div><h3 data-en="Virtual reality for rehabilitation">Realidad virtual para rehabilitación</h3><b>Fundación Alivio</b></div><div><p data-en="Virtual reality app for patients with chronic illnesses.">Aplicación de realidad virtual para pacientes con enfermedades crónicas.</p><footer>Unity</footer></div></article>
+<article><div><h3 data-en="Brewery inventory">Inventario para una cervecería</h3><b>Lodoncito, 2024</b></div><div><p data-en="Desktop app to manage the brewery's inventory.">Aplicación de escritorio para llevar el inventario de la cervecería.</p><footer>Electron, PostgreSQL, Supabase</footer></div></article>
+<article><div><h3 data-en="Maps from XML files">Mapas a partir de archivos XML</h3><b data-en="Mapa Ciudades (City Map), 2023">Mapa Ciudades, 2023</b></div><div><p data-en="Software that generates maps with geospatial libraries.">Software que genera mapas con librerías geoespaciales.</p><footer>Java</footer></div></article>
+</div></div></section>
+
+<style>
+#experiencia{background:var(--bg)}.dos{display:grid;grid-template-columns:1.35fr 1fr;gap:48px 80px}.dos h2{margin-bottom:34px}
+.h{border-top:1px solid var(--line);padding:22px 0 26px}.h time{color:var(--ink);font-weight:600;font-size:16px}.h h3{font-size:25px;margin:4px 0 2px}.h b{font-weight:500;color:var(--soft)}.h p{margin-top:8px;color:#d2d2d0}
+@media(max-width:800px){.dos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experiencia"><div class="in dos"><div><h2 data-en="Experience">Experiencia</h2>
+<div class="h"><time data-en="March to July 2026">Marzo a julio de 2026</time><h3 data-en="Full stack developer">Desarrollador full stack</h3><b>Unidad Operativa de Control de Tránsito</b></div>
+<div class="h"><time data-en="January to March 2025">Enero a marzo de 2025</time><h3 data-en="Web development intern">Practicante de desarrollo web</h3><b>Evaluar.cl</b></div>
+<div class="h"><time data-en="July 2023 to December 2024">Julio de 2023 a diciembre de 2024</time><h3 data-en="Programming teaching assistant">Ayudante de programación</h3><b>Universidad Católica del Norte</b><p data-en="I taught Python for 3 semesters to students from several engineering programs.">Enseñé Python durante 3 semestres a estudiantes de distintas carreras de ingeniería.</p></div>
+<div class="h"><time data-en="February 2020 to February 2023">Febrero de 2020 a febrero de 2023</time><h3 data-en="Founder and technician">Fundador y técnico</h3><b data-en="Cellbits, repair service">Cellbits, servicio técnico</b><p data-en="For 3 years I ran a phone and computer repair service: customers, operations and finances.">Dirigí durante 3 años un servicio de celulares y computadores: clientes, operaciones y finanzas.</p></div>
+</div><div><h2 data-en="Education">Formación</h2>
+<div class="h"><time data-en="2026, in progress">2026, en curso</time><h3 data-en="Diploma in Big Data Tools and Data Science">Diplomado en Herramientas de Big Data y Ciencia de Datos</h3><b>Universidad de los Andes</b></div>
+<div class="h"><time data-en="March 2023 to July 2026">Marzo de 2023 a julio de 2026</time><h3 data-en="Information Technology Engineering">Ingeniería en Tecnologías de Información</h3><b>Universidad Católica del Norte</b><p data-en="Treasurer of the program's student council in 2024.">Tesorero del Centro de Estudiantes de la carrera en 2024.</p></div>
+<div class="h"><time data-en="Languages">Idiomas</time><h3 data-en="Native Spanish">Español nativo</h3><h3 data-en="Intermediate English (B1)">Inglés intermedio (B1)</h3></div>
+</div></div></section>
+
+<style>
+.tec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin-top:44px}.tec h3{font-size:21px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.tec ul{list-style:none;margin:0;padding:0;line-height:1.95}
+#contacto{text-align:center;background:var(--bg)}#contacto h2{font-size:clamp(38px,6vw,72px)}#correo{display:inline-block;font:400 clamp(19px,3vw,32px)/1.3 Marcellus,serif;margin:26px 0 30px;overflow-wrap:anywhere;text-underline-offset:8px;text-decoration-thickness:2px;text-decoration-color:var(--oro)}
+.fila{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}#fin{padding:26px 20px;text-align:center;color:var(--soft);font-size:15px}
+@media(max-width:800px){.tec{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}}
+</style>
+<section class="band"><div class="in"><h2 data-en="Technologies">Tecnologías</h2><div class="tec">
+<div><h3 data-en="Languages">Lenguajes</h3><ul><li>TypeScript<li>JavaScript<li>Python<li>Java<li>C++<li>SQL</ul></div>
+<div><h3>Frameworks</h3><ul><li>React, Next.js<li>NestJS, Express.js<li>Node.js, TypeORM<li>Socket.IO<li>Vite, Astro<li>Tailwind CSS<li>Electron, Unity</ul></div>
+<div><h3 data-en="Data and DevOps">Datos y DevOps</h3><ul><li>PostgreSQL<li>PostGIS<li>MongoDB<li>Supabase<li>Firebase<li>SQLite<li>Docker<li>Nginx<li>Git, GitHub</ul></div>
+<div><h3 data-en="Tools">Herramientas</h3><ul><li>Power BI<li>Jira<li>Claude Code<li>MCP</ul></div>
+</div></div></section>
+<section class="band" id="contacto"><h2 data-en="Let's talk">Conversemos</h2><a id="correo" href="mailto:benjamin.ardiles.jofre@gmail.com">benjamin.ardiles.jofre@gmail.com</a><div class="fila"><button id="copiar" data-en="Copy email">Copiar correo</button><a class="btn" href="https://github.com/benjardiles">GitHub</a><a class="btn" href="https://www.linkedin.com/in/benjaminardilesjofre">LinkedIn</a></div></section>
+<footer id="fin">Benjamín Ardiles Jofré, Coquimbo, Chile</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Portada: cinco pistas de circuito que también son un pentagrama. Cada punto suena al tocarlo */
+{const g=$('pistas'),ns='http://www.w3.org/2000/svg',crea=(t,a)=>{const n=document.createElementNS(ns,t);for(const k in a)n.setAttribute(k,a[k]);g.append(n);return n};
+ // [pista, posición horizontal de 0 a 1]
+ const notas=[[3,.06],[1,.13],[2,.2],[0,.27],[4,.34],[2,.41],[1,.48],[3,.55],[0,.8],[2,.86],[1,.93]],tonos=[659.25,587.33,523.25,440,392];let pistas=[],puntos=[],au,id=0,t0=0;
+ const tocar=i=>{try{au??=new AudioContext();const o=au.createOscillator(),v=au.createGain(),n=au.currentTime;o.type='triangle';o.frequency.value=tonos[i];v.gain.setValueAtTime(.0001,n);v.gain.exponentialRampToValueAtTime(.16,n+.015);v.gain.exponentialRampToValueAtTime(.0001,n+1.1);o.connect(v).connect(au.destination);o.start(n);o.stop(n+1.2)}catch{}};
+ const armar=()=>{const w=g.clientWidth,h=g.clientHeight,e=w<640?17:22,d=Math.min(w*.13,h*.26),x0=w*.62,y0=h-e*4-Math.max(38,h*.07);g.replaceChildren();pistas=[];puntos=[];
+  for(let i=0;i<5;i++){const y=y0+i*e,x=x0+i*e*.414,D=`M-10 ${y}H${x}l${d} ${-d}H${w+10}`;crea('path',{class:'t',d:D});const s=crea('path',{class:'s',d:D}),L=s.getTotalLength();s.setAttribute('stroke-dasharray',`70 ${L+90}`);s.setAttribute('stroke-dashoffset',90);pistas.push({s,L,x,y})}
+  for(const[i,f]of notas){const q=pistas[i],x=f*w,alto=x>q.x+d,y=alto?q.y-d:q.y;if(x>q.x-8&&!alto)continue;const c=crea('circle',{cx:x,cy:y,r:e*.36});c.onclick=()=>{tocar(i);puntos.find(p=>p.c===c).luz=1;if(quieto){c.style.fill='var(--oro)';setTimeout(()=>c.style.fill='',500)}};puntos.push({c,i,s:x+10+(alto?d*(Math.SQRT2-1):0),luz:0})}};
+ let ant=0;const paso=n=>{t0||=n;const dt=Math.min((n-ant)/1000,.05),t=(n-t0)/1000;ant=n;
+  pistas.forEach((q,i)=>{const pos=((t*190+[0,900,420,1500,1150][i])%2300)-70;q.pos=pos+70;q.s.setAttribute('stroke-dashoffset',-pos);q.s.style.opacity=pos>q.L?0:.9});
+  for(const p of puntos){const k=pistas[p.i].pos-p.s;if(k>0&&k<12)p.luz=1;p.luz=Math.max(0,p.luz-dt*.7);p.c.style.fill=`color-mix(in srgb,var(--oro) ${p.luz*100}%,var(--hondo))`;p.c.style.stroke=`color-mix(in srgb,var(--oro) ${p.luz*100}%,#6a6a6a)`}id=requestAnimationFrame(paso)};
+ const ro=new ResizeObserver(armar);ro.observe(g);armar();if(!quieto){const v=new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting)id=requestAnimationFrame(paso)});v.observe(g)}}
+
+/* Idioma: cada elemento lleva su texto en inglés en data-en. Agrega #en al enlace para abrir en inglés */
+const E=[...document.querySelectorAll('[data-en]')].map(e=>{const a=e.hasAttribute('aria-label');return{e,a,es:a?e.getAttribute('aria-label'):e.textContent}});let lang='es';
+const poner=l=>{lang=l;document.documentElement.lang=l;for(const{e,a,es}of E){const v=l==='en'?e.dataset.en:es;a?e.setAttribute('aria-label',v):e.textContent=v}for(const b of $('idioma').children)b.setAttribute('aria-pressed',b.dataset.l===l)};
+$('idioma').onclick=e=>{const b=e.target.closest('button');if(!b)return;poner(b.dataset.l);try{localStorage.setItem('idioma',lang)}catch{}};
+const deEnlace=()=>/^#(en|es)$/.test(location.hash)?location.hash.slice(1):null;addEventListener('hashchange',()=>{const l=deEnlace();if(l)poner(l)});
+let l0=deEnlace();try{l0??=localStorage.getItem('idioma')}catch{}if(l0==='en')poner('en');
+$('copiar').onclick=async()=>{const b=$('copiar'),en=lang==='en';try{await navigator.clipboard.writeText('benjamin.ardiles.jofre@gmail.com');b.textContent=en?'Email copied':'Correo copiado'}catch{b.textContent=en?'Select the email and copy it':'Selecciona el correo y cópialo'}setTimeout(()=>b.textContent=lang==='en'?'Copy email':'Copiar correo',2500)};
+}
+</script>
+</body>
+</html>
