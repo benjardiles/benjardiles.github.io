@@ -2,111 +2,231 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Benjamín Ardiles, portafolio</title>
-<meta name="description" content="Portafolio web minimalista de Benjamín Ardiles, desarrollador full stack en Coquimbo, Chile. Página negra y sobria con acentos amarillos y un circuito de cinco pistas en movimiento en la portada, siete proyectos en lista, experiencia, tecnologías y contacto. Se lee en español o inglés con un selector. Sitio personal, currículum en línea.">
+<title>Benjamín Ardiles, desarrollador</title>
+<meta name="description" content="Portafolio web de Benjamín Ardiles, desarrollador full stack en Coquimbo, Chile, de fondo blanco, con secciones en una escala de grises y acentos amarillos. Al hacer scroll la vista viaja entre ocho secciones unidas por pistas de circuito, con demos de un cruce de tránsito, un taller de reparaciones y una banda, además de experiencia, tecnologías y contacto. Selector español e inglés.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1a1a1a;--hondo:#121212;--ink:#f3f3f1;--soft:#adadab;--line:#383838;--oro:#f6c700}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--hondo)}
-body{margin:0;background:var(--hondo);color:var(--ink);font:400 17px/1.65 Mulish,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Marcellus,"Palatino Linotype",Palatino,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,54px)}p{margin:0;max-width:60ch;text-wrap:pretty}a{color:inherit}
-.band{padding:clamp(64px,9vw,128px) max(5vw,20px)}.in{max-width:1120px;margin:auto}
-.btn,button{font:500 16px/1.2 Mulish,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--oro);min-height:48px;padding:13px 26px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
-.btn:hover,button:hover{background:var(--oro);color:var(--hondo)}:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* De la sección más clara a la más oscura: --plano */
+:root{color-scheme:light;--bg:#fff;--sala:#eceeee;--alto:#d9dcdd;--ink:#1c1f21;--soft:#454a4d;--line:#1c1f2126;--oro:#f4bf1a;--pista:#8b9194;--nodo:#5c6265;--punto:#e3e5e5;--ft:"Young Serif",Georgia,serif;--fb:Figtree,system-ui,sans-serif;--pt:400;--lt:-.015em}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg);scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 var(--fb);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--ft);font-weight:var(--pt);letter-spacing:var(--lt);line-height:1.06;margin:0;text-wrap:balance}h2{font-size:clamp(32px,3.7vw,52px)}h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
+p{margin:0;max-width:60ch;text-wrap:pretty;color:var(--soft)}a{color:inherit}
+button,.btn{font:600 16px/1.2 var(--fb);color:var(--ink);background:none;border:1px solid var(--soft);border-radius:30px;min-height:44px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,color .2s,border-color .2s}
+button:hover,.btn:hover{border-color:var(--oro)}.lleno{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lleno:hover{background:var(--oro)}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:9;height:68px;display:flex;align-items:center;gap:26px;padding:0 max(3vw,18px);background:var(--bg);border-bottom:1px solid var(--line);font-size:16px;font-weight:600}
+nav>a{text-decoration:none;padding:12px 0;color:var(--soft);border-bottom:2px solid transparent;white-space:nowrap}nav>a:hover{color:var(--ink)}nav>a.on{color:var(--ink);border-color:var(--oro)}nav>a:first-child{color:var(--ink);font-size:18px;font-weight:700;margin-right:auto;border:0}
+#idioma{display:flex}#idioma button{border:0;padding:0;min-width:40px;color:var(--soft)}#idioma [aria-pressed=true]{color:var(--oro)}
+.sala{position:relative;display:grid;align-content:center}
+.sala>.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:26px 44px;align-items:center}
+.sala .tx{display:grid;gap:16px;justify-items:start}.tec{font-size:15px;color:var(--ink)}
+.nota{font-size:14px}
+.demo{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}.demo canvas{display:block;width:100%}.pie{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);font-size:16px}
+/* Lista */
+body.lista main{padding:68px max(4vw,16px) 0;max-width:1240px;margin:auto}body.lista .sala{padding:clamp(48px,8vw,90px) 0;border-top:1px solid var(--line)}body.lista #inicio{border:0;min-height:min(760px,calc(100svh - 68px))}body.lista #ruta{display:none}
+/* Mapa */
+body.mapa{height:100vh;height:100dvh;overflow:hidden;user-select:none}body.mapa main{position:fixed;inset:0;overflow:hidden;touch-action:none}
+body.mapa #mundo{position:absolute;left:0;top:0;transform-origin:0 0}
+body.mapa #mundo::before{content:"";position:absolute;inset:-2400px;background:radial-gradient(circle,var(--punto) 1.6px,transparent 2px) 0 0/44px 44px}
+body.mapa .sala{position:absolute;width:var(--W);height:var(--H);background:var(--sala);border:1px solid var(--line);border-radius:18px;padding:26px 36px;overflow:auto;transition:border-color .4s;align-content:safe center}body.mapa .sala.on{border-color:var(--nodo)}
+body.mapa #inicio{background:none;border:0;overflow:visible;align-content:center}#ruta{position:absolute;overflow:visible;left:0;top:0;fill:none;stroke-width:2.5}#ruta g{stroke:var(--pista);transition:stroke .8s}#ruta g.ya{stroke:var(--oro)}#ruta circle{fill:var(--bg)}
+@media(max-width:900px){nav>a:nth-child(4){display:none}}
+@media(max-width:760px){.sala>.in{grid-template-columns:minmax(0,1fr)}nav{gap:14px;padding:0 16px}nav>a:not(:first-child):not(:nth-child(2)){display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+body.mapa .sala{border:0;border-radius:28px;background:var(--plano)}body.mapa #inicio{background:none}body.lista .sala:not(#inicio){background:var(--plano);border:0;margin-bottom:14px;border-radius:24px;padding:40px 18px}
+.demo,.cuatro article{border:0;border-radius:18px}#lema{letter-spacing:-.03em}.h,.gr{border-color:#1c1f2138}
+#transito{--plano:#f0f1f1}#cellbits{--plano:#e7e9e9}#young-bridge{--plano:#dee1e2}#mas-proyectos{--plano:#d5d9da}#experiencia{--plano:#ccd1d3}#tecnologias{--plano:#c3c9cb}
+#contacto{--plano:#23282b;--ink:#fff;--soft:#c6cccf;--bg:#23282b;color:var(--ink)}
+#idioma [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--oro);text-decoration-thickness:3px;text-underline-offset:7px}body #gente [aria-pressed=true],body #gente [aria-pressed=true] span{color:var(--ink)}body #stock .bajo b{color:var(--ink)}body #ordenes .ok span{color:var(--soft)}:focus-visible{outline-color:var(--ink)}
 </style>
 </head>
-<body>
+<body class="lista">
+<nav aria-label="Principal" data-en="Main"><a href="#inicio">Benjamín Ardiles</a><a href="#transito" data-en="Projects">Proyectos</a><a href="#experiencia" data-en="Experience">Experiencia</a><a href="#tecnologias" data-en="Technologies">Tecnologías</a><a href="#contacto" data-en="Contact">Contacto</a><div id="idioma" role="group" aria-label="Idioma" data-en="Language"><button data-l="es" lang="es" aria-label="Español" aria-pressed="true">ES</button><button data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></nav>
+<main><div id="mundo"><svg id="ruta" aria-hidden="true"></svg>
 
 <style>
-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:30px;height:64px;padding:0 max(5vw,20px);background:#121212f2;font-size:16px;font-weight:500}
-nav a{text-decoration:none;padding:12px 0}nav a:hover{color:var(--oro)}nav a:first-child{font:400 20px Marcellus,serif;margin-right:auto;white-space:nowrap}
-#idioma{display:flex}#idioma button{border:0;min-width:44px;min-height:44px;padding:0;color:var(--soft)}#idioma button:hover{background:none;color:var(--ink)}#idioma [aria-pressed=true]{color:var(--oro);text-decoration:underline;text-underline-offset:7px}
-#inicio{position:relative;height:clamp(560px,calc(100svh - 64px),860px);display:grid;place-items:center;text-align:center;overflow:hidden}
-#pistas{position:absolute;inset:0;width:100%;height:100%;fill:none}#pistas .t{stroke:#3d3d3d;stroke-width:2}#pistas .s{stroke:var(--oro);stroke-width:2;stroke-linecap:round}#pistas circle{fill:var(--hondo);stroke:#6a6a6a;stroke-width:2;cursor:pointer}
-.hola{position:relative;padding:0 20px 20vh;pointer-events:none}.hola a{pointer-events:auto}h1{font-size:clamp(44px,8vw,96px);line-height:1.02}.hola p{font-size:clamp(18px,2vw,21px);line-height:1.5;margin:20px auto 32px;max-width:36ch}
-@media(max-width:640px){nav{gap:18px}nav a:nth-child(3),nav a:nth-child(4){display:none}}
+#pistas{position:absolute;left:0;top:0;width:100%;height:100%;fill:none;pointer-events:none}#pistas .t{stroke:var(--pista);stroke-width:2.5}#pistas .s{stroke:var(--oro);stroke-width:2.5;stroke-linecap:round}#pistas circle{fill:var(--bg);stroke:var(--nodo);stroke-width:2.5}
+body.mapa #pistas{left:-60px;width:calc(100% + 230px)}
+#inicio>.in{display:block;position:relative;padding-bottom:min(24vh,190px);pointer-events:none}#inicio a,#inicio button{pointer-events:auto}
+#inicio h1{font-size:clamp(26px,2.8vw,36px)}#inicio h1 span{color:var(--soft);font-weight:500;font-size:.62em;letter-spacing:0;margin-left:14px;white-space:nowrap}
+#lema{font-family:var(--ft);font-weight:var(--pt);font-size:clamp(40px,6.4vw,84px);letter-spacing:-.045em;line-height:1;color:var(--ink);max-width:13em;margin:20px 0 30px}
+.acc{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}.lnk{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;border:0;border-bottom:2px solid var(--oro);border-radius:0;padding:6px 0;min-height:44px}
+@media(max-width:760px){#inicio h1 span{display:block;margin:6px 0 0}}
 </style>
-<nav aria-label="Principal" data-en="Main"><a href="#inicio">Benjamín Ardiles</a><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#experiencia" data-en="Experience">Experiencia</a><a href="#contacto" data-en="Contact">Contacto</a><div id="idioma" role="group" aria-label="Idioma" data-en="Language"><button data-l="es" lang="es" aria-label="Español" aria-pressed="true">ES</button><button data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></nav>
-<header id="inicio"><svg id="pistas" aria-hidden="true"></svg>
-<div class="hola"><h1>Benjamín Ardiles</h1><p data-en="Full stack developer. I build systems and enjoy learning new things.">Desarrollador full stack. Construyo sistemas y me gusta aprender cosas nuevas.</p><a class="btn" href="#proyectos" data-en="View projects">Ver proyectos</a></div></header>
+<section class="sala" id="inicio"><svg id="pistas" aria-hidden="true"></svg><div class="in"><h1>Benjamín Ardiles<span data-en="Full stack developer">Desarrollador full stack</span></h1><p id="lema" data-en="I build systems and enjoy learning new things.">Construyo sistemas y me gusta aprender cosas nuevas.</p><div class="acc"><a class="btn lleno" href="#transito" data-en="View projects">Ver proyectos</a><a class="lnk" href="#contacto" data-en="Contact me">Escribirme</a></div></div></section>
+
+<section class="sala" id="transito"><div class="in"><div class="tx"><h2 data-en="Real-time traffic control">Control de tránsito en tiempo real</h2><h3>Unidad Operativa de Control de Tránsito, 2026</h3><p data-en="Microservices architecture and REST API that centralizes authentication, messaging, reports and geographic catalogs, with a real-time interface for operations teams.">Arquitectura de microservicios y API REST que centraliza autenticación, mensajería, reportes y catálogos geográficos, con interfaz en tiempo real para equipos operativos.</p><p class="tec">NestJS, TypeORM, PostgreSQL/PostGIS, React, Socket.IO, Docker, Nginx</p></div>
+<div><div class="demo"><canvas id="cruce" style="height:clamp(250px,42vh,400px)" role="img" aria-label="Simulación de un cruce con semáforos y vehículos" data-en="Simulation of an intersection with traffic lights and vehicles"></canvas><div class="pie"><span id="espera"></span><button id="cambiar" data-en="Switch the light">Cambiar el semáforo</button></div></div><p class="nota" style="margin-top:10px" data-en="The demos on this site are illustrations with sample data, not the original systems.">Las demos de este sitio son ilustraciones con datos de ejemplo, no los sistemas originales.</p></div></div></section>
 
 <style>
-#proyectos h2{margin-bottom:clamp(28px,4vw,48px)}
-#lista{border-left:2px solid var(--line);margin-left:7px}
-#lista article{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 56px;padding:34px 0 38px 40px}#lista article+article{border-top:1px solid var(--line)}
-#lista article::before{content:"";position:absolute;left:-9px;top:43px;width:16px;height:16px;border-radius:50%;background:var(--hondo);border:2px solid #6a6a6a;transition:background .2s,border-color .2s}#lista article:hover::before,#lista article:first-child::before{background:var(--oro);border-color:var(--oro)}
-#lista h3{font-size:clamp(25px,3vw,34px)}#lista b{display:block;font-weight:500;color:var(--soft);margin-top:8px}#lista footer{color:var(--soft);font-size:16px;margin-top:12px}
-.ir{display:flex;gap:26px;margin-top:8px}.ir a{padding:10px 0;font-weight:600;text-decoration-color:var(--oro);text-decoration-thickness:2px;text-underline-offset:6px}.ir a:hover{color:var(--oro)}
-@media(max-width:800px){#lista article{grid-template-columns:minmax(0,1fr);padding:26px 0 30px 26px}#lista article::before{top:33px}}
+#taller{display:grid;grid-template-columns:1.25fr 1fr}#taller>div{padding:18px}#taller>div+div{border-left:1px solid var(--line)}#taller h3,#banda h3{font-size:17px;margin-bottom:12px}
+#ordenes button{display:block;width:100%;text-align:left;border-radius:10px;border-color:var(--line);margin-bottom:8px;padding:11px 14px}#ordenes span{display:block;color:var(--soft);font-weight:500;font-size:14px;margin-top:2px}#ordenes .ok{opacity:1;background:var(--alto)}#ordenes .ok span{color:var(--oro)}
+#stock div{margin-bottom:13px;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between}#stock i{flex:0 0 100%;height:12px;margin-top:5px;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}#stock u{background:var(--alto);border-radius:2px;transition:background .4s}#stock u.y{background:var(--ink)}#stock .bajo u.y{background:var(--oro)}#stock .bajo b{color:var(--oro)}
+@media(max-width:520px){#taller{grid-template-columns:minmax(0,1fr)}#taller>div+div{border-left:0;border-top:1px solid var(--line)}}
 </style>
-<section class="band" id="proyectos"><div class="in"><h2 data-en="Projects">Proyectos</h2><div id="lista">
-<article><div><h3 data-en="Real-time traffic control">Control de tránsito en tiempo real</h3><b>Unidad Operativa de Control de Tránsito, 2026</b></div><div><p data-en="Microservices architecture and REST API that centralizes authentication, messaging, reports and geographic catalogs, with a real-time interface for operations teams.">Arquitectura de microservicios y API REST que centraliza autenticación, mensajería, reportes y catálogos geográficos, con interfaz en tiempo real para equipos operativos.</p><footer>NestJS, TypeORM, PostgreSQL/PostGIS, React, Vite, Socket.IO, Docker, Nginx</footer></div></article>
-<article><div><h3 data-en="Inventory and repair management">Gestión de inventario y reparaciones</h3><b>Cellbits, 2026</b></div><div><p data-en="Web platform with QR-based stock control, repair tracking and email notifications.">Plataforma web con control de stock por código QR, seguimiento de reparaciones y notificaciones por correo.</p><footer>React, Vite, Node.js, Express.js, SQLite, JWT</footer><p class="ir"><a href="https://www.cellbits.cl" data-en="Visit site">Ver sitio</a></p></div></article>
-<article><div><h3 data-en="Music band scheduling">Programación de banda musical</h3><b>Young Bridge, 2026</b></div><div><p data-en="Web app to manage availability, lineups and song lists, synced in real time.">Aplicación web para gestionar disponibilidad, formaciones y repertorio, con sincronización en tiempo real.</p><footer>JavaScript, Firebase, Firestore</footer></div></article>
-<article><div><h3 data-en="Support ticket management">Gestión de tickets de soporte</h3><b data-en="Evaluar.cl, internship, 2025">Evaluar.cl, práctica profesional, 2025</b></div><div><p data-en="Web platform to organize and track user requests.">Plataforma web para organizar y dar seguimiento a las solicitudes de los usuarios.</p><footer>React, Next.js, Express.js</footer></div></article>
-<article><div><h3 data-en="Virtual reality for rehabilitation">Realidad virtual para rehabilitación</h3><b>Fundación Alivio</b></div><div><p data-en="Virtual reality app for patients with chronic illnesses.">Aplicación de realidad virtual para pacientes con enfermedades crónicas.</p><footer>Unity</footer></div></article>
-<article><div><h3 data-en="Brewery inventory">Inventario para una cervecería</h3><b>Lodoncito, 2024</b></div><div><p data-en="Desktop app to manage the brewery's inventory.">Aplicación de escritorio para llevar el inventario de la cervecería.</p><footer>Electron, PostgreSQL, Supabase</footer></div></article>
-<article><div><h3 data-en="Maps from XML files">Mapas a partir de archivos XML</h3><b data-en="Mapa Ciudades (City Map), 2023">Mapa Ciudades, 2023</b></div><div><p data-en="Software that generates maps with geospatial libraries.">Software que genera mapas con librerías geoespaciales.</p><footer>Java</footer></div></article>
+<section class="sala" id="cellbits"><div class="in"><div class="tx"><h2 data-en="Inventory and repair management">Gestión de inventario y reparaciones</h2><h3>Cellbits, 2026</h3><p data-en="Web platform with QR-based stock control, repair tracking and email notifications.">Plataforma web con control de stock por código QR, seguimiento de reparaciones y notificaciones por correo.</p><p class="tec">React, Vite, Node.js, Express.js, SQLite, JWT</p><a class="btn" href="https://www.cellbits.cl" data-en="Visit cellbits.cl">Visitar cellbits.cl</a></div>
+<div class="demo"><div id="taller"><div><h3 data-en="Finish a repair">Termina una reparación</h3><div id="ordenes"></div></div><div><h3 data-en="Parts in stock">Repuestos en stock</h3><div id="stock"></div></div></div><div class="pie"><span id="avisoT" aria-live="polite"></span><button id="otravez" data-en="Start over">Empezar de nuevo</button></div></div></div></section>
+
+<style>
+#banda{padding:18px}#tocar{min-width:108px}#fechas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#fechas [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#gente{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#gente button{flex-direction:column;gap:4px;border-radius:12px;padding:16px 4px;border-color:var(--line);min-height:112px;font-size:16px}#gente span{font-size:14px;font-weight:500;color:var(--soft)}#gente [aria-pressed=true]{background:var(--oro);color:var(--bg);border-color:var(--oro)}#gente [aria-pressed=true] span{color:var(--bg)}
+@media(max-width:1000px){#gente{grid-template-columns:repeat(3,minmax(0,1fr))}#gente button{min-height:78px;padding:10px 4px}}
+</style>
+<section class="sala" id="young-bridge"><div class="in"><div class="tx"><h2 data-en="Music band scheduling">Programación de banda musical</h2><h3>Young Bridge, 2026</h3><p data-en="Web app to manage availability, lineups and song lists, synced in real time.">Aplicación web para gestionar disponibilidad, formaciones y repertorio, con sincronización en tiempo real.</p><p class="tec">JavaScript, Firebase, Firestore</p></div>
+<div class="demo"><div id="banda"><h3 data-en="Pick a date and build the band">Elige una fecha y arma la banda</h3><div id="fechas"></div><div id="gente"></div></div><div class="pie"><span id="avisoB" aria-live="polite"></span><button class="lleno" id="tocar" data-en="Play">Tocar</button></div></div></div></section>
+
+<style>
+.cuatro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-column:1/-1}.cuatro article{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:8px;align-content:start}.cuatro b{font-weight:600;font-size:16px}
+@media(max-width:620px){.cuatro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sala" id="mas-proyectos"><div class="in"><h2 style="grid-column:1/-1" data-en="More projects">Más proyectos</h2><div class="cuatro">
+<article><h3 data-en="Support ticket management">Gestión de tickets de soporte</h3><b data-en="Evaluar.cl, internship, 2025">Evaluar.cl, práctica profesional, 2025</b><p data-en="Web platform to organize and track user requests.">Plataforma web para organizar y dar seguimiento a las solicitudes de los usuarios.</p><p class="tec">React, Next.js, Express.js</p></article>
+<article><h3 data-en="Virtual reality for rehabilitation">Realidad virtual para rehabilitación</h3><b>Fundación Alivio</b><p data-en="Virtual reality app for patients with chronic illnesses.">Aplicación de realidad virtual para pacientes con enfermedades crónicas.</p><p class="tec">Unity</p></article>
+<article><h3 data-en="Brewery inventory">Inventario para una cervecería</h3><b>Lodoncito, 2024</b><p data-en="Desktop app to manage the brewery's inventory.">Aplicación de escritorio para llevar el inventario de la cervecería.</p><p class="tec">Electron, PostgreSQL, Supabase</p></article>
+<article><h3 data-en="Maps from XML files">Mapas a partir de archivos XML</h3><b data-en="Mapa Ciudades (City Map), 2023">Mapa Ciudades, 2023</b><p data-en="Software that generates maps with geospatial libraries.">Software que genera mapas con librerías geoespaciales.</p><p class="tec">Java</p></article>
 </div></div></section>
 
 <style>
-#experiencia{background:var(--bg)}.dos{display:grid;grid-template-columns:1.35fr 1fr;gap:48px 80px}.dos h2{margin-bottom:34px}
-.h{border-top:1px solid var(--line);padding:22px 0 26px}.h time{color:var(--ink);font-weight:600;font-size:16px}.h h3{font-size:25px;margin:4px 0 2px}.h b{font-weight:500;color:var(--soft)}.h p{margin-top:8px;color:#d2d2d0}
-@media(max-width:800px){.dos{grid-template-columns:minmax(0,1fr)}}
+#experiencia>.in{align-items:start}#experiencia>.in{grid-template-columns:1.25fr 1fr}.h{border-top:1px solid var(--line);padding:11px 0 13px}.h time{font-size:15px;color:var(--soft)}.h b{font-weight:500;font-size:16px;color:var(--soft);display:block}#experiencia h2{font-size:clamp(28px,3vw,40px);margin-bottom:18px}
+@media(max-width:760px){#experiencia>.in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="experiencia"><div class="in dos"><div><h2 data-en="Experience">Experiencia</h2>
+<section class="sala" id="experiencia"><div class="in"><div><h2 data-en="Experience">Experiencia</h2>
 <div class="h"><time data-en="March to July 2026">Marzo a julio de 2026</time><h3 data-en="Full stack developer">Desarrollador full stack</h3><b>Unidad Operativa de Control de Tránsito</b></div>
 <div class="h"><time data-en="January to March 2025">Enero a marzo de 2025</time><h3 data-en="Web development intern">Practicante de desarrollo web</h3><b>Evaluar.cl</b></div>
-<div class="h"><time data-en="July 2023 to December 2024">Julio de 2023 a diciembre de 2024</time><h3 data-en="Programming teaching assistant">Ayudante de programación</h3><b>Universidad Católica del Norte</b><p data-en="I taught Python for 3 semesters to students from several engineering programs.">Enseñé Python durante 3 semestres a estudiantes de distintas carreras de ingeniería.</p></div>
-<div class="h"><time data-en="February 2020 to February 2023">Febrero de 2020 a febrero de 2023</time><h3 data-en="Founder and technician">Fundador y técnico</h3><b data-en="Cellbits, repair service">Cellbits, servicio técnico</b><p data-en="For 3 years I ran a phone and computer repair service: customers, operations and finances.">Dirigí durante 3 años un servicio de celulares y computadores: clientes, operaciones y finanzas.</p></div>
-</div><div><h2 data-en="Education">Formación</h2>
+<div class="h"><time data-en="July 2023 to December 2024">Julio de 2023 a diciembre de 2024</time><h3 data-en="Programming teaching assistant (Python)">Ayudante de programación (Python)</h3><b>Universidad Católica del Norte</b></div>
+<div class="h"><time data-en="February 2020 to February 2023">Febrero de 2020 a febrero de 2023</time><h3 data-en="Founder and technician">Fundador y técnico</h3><b data-en="Cellbits, phone and computer repair service">Cellbits, servicio técnico de celulares y computadores</b></div></div>
+<div><h2 data-en="Education">Formación</h2>
+<div class="h"><time data-en="Completed, 2026">Finalizada, egreso 2026</time><h3 data-en="Information Technology Engineering">Ingeniería en Tecnologías de Información</h3><b>Universidad Católica del Norte</b></div>
 <div class="h"><time data-en="2026, in progress">2026, en curso</time><h3 data-en="Diploma in Big Data Tools and Data Science">Diplomado en Herramientas de Big Data y Ciencia de Datos</h3><b>Universidad de los Andes</b></div>
-<div class="h"><time data-en="March 2023 to July 2026">Marzo de 2023 a julio de 2026</time><h3 data-en="Information Technology Engineering">Ingeniería en Tecnologías de Información</h3><b>Universidad Católica del Norte</b><p data-en="Treasurer of the program's student council in 2024.">Tesorero del Centro de Estudiantes de la carrera en 2024.</p></div>
-<div class="h"><time data-en="Languages">Idiomas</time><h3 data-en="Native Spanish">Español nativo</h3><h3 data-en="Intermediate English (B1)">Inglés intermedio (B1)</h3></div>
-</div></div></section>
+<div class="h"><time data-en="Languages">Idiomas</time><h3 data-en="Native Spanish, intermediate English (B1)">Español nativo, inglés intermedio (B1)</h3></div></div></div></section>
 
 <style>
-.tec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin-top:44px}.tec h3{font-size:21px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.tec ul{list-style:none;margin:0;padding:0;line-height:1.95}
-#contacto{text-align:center;background:var(--bg)}#contacto h2{font-size:clamp(38px,6vw,72px)}#correo{display:inline-block;font:400 clamp(19px,3vw,32px)/1.3 Marcellus,serif;margin:26px 0 30px;overflow-wrap:anywhere;text-underline-offset:8px;text-decoration-thickness:2px;text-decoration-color:var(--oro)}
-.fila{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}#fin{padding:26px 20px;text-align:center;color:var(--soft);font-size:15px}
-@media(max-width:800px){.tec{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}}
+#tecnologias>.in{display:block}.gr{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 30px;border-top:1px solid var(--line);padding:17px 0;align-items:baseline}.gr h3{color:var(--soft);font-weight:500;font-size:17px}.gr p{color:var(--ink);font-weight:700;font-size:clamp(20px,2.1vw,28px);letter-spacing:-.025em;line-height:1.25;max-width:none}#tecnologias h2{margin-bottom:26px}
+@media(max-width:620px){.gr{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band"><div class="in"><h2 data-en="Technologies">Tecnologías</h2><div class="tec">
-<div><h3 data-en="Languages">Lenguajes</h3><ul><li>TypeScript<li>JavaScript<li>Python<li>Java<li>C++<li>SQL</ul></div>
-<div><h3>Frameworks</h3><ul><li>React, Next.js<li>NestJS, Express.js<li>Node.js, TypeORM<li>Socket.IO<li>Vite, Astro<li>Tailwind CSS<li>Electron, Unity</ul></div>
-<div><h3 data-en="Data and DevOps">Datos y DevOps</h3><ul><li>PostgreSQL<li>PostGIS<li>MongoDB<li>Supabase<li>Firebase<li>SQLite<li>Docker<li>Nginx<li>Git, GitHub</ul></div>
-<div><h3 data-en="Tools">Herramientas</h3><ul><li>Power BI<li>Jira<li>Claude Code<li>MCP</ul></div>
-</div></div></section>
-<section class="band" id="contacto"><h2 data-en="Let's talk">Conversemos</h2><a id="correo" href="mailto:benjamin.ardiles.jofre@gmail.com">benjamin.ardiles.jofre@gmail.com</a><div class="fila"><button id="copiar" data-en="Copy email">Copiar correo</button><a class="btn" href="https://github.com/benjardiles">GitHub</a><a class="btn" href="https://www.linkedin.com/in/benjaminardilesjofre">LinkedIn</a></div></section>
-<footer id="fin">Benjamín Ardiles Jofré, Coquimbo, Chile</footer>
+<section class="sala" id="tecnologias"><div class="in"><h2 data-en="Technologies">Tecnologías</h2>
+<div class="gr"><h3 data-en="Languages">Lenguajes</h3><p>TypeScript, JavaScript, Python, Java, C++, SQL</p></div>
+<div class="gr"><h3>Frameworks</h3><p>React, Next.js, NestJS, Express.js, Node.js, TypeORM, Socket.IO, Vite, Astro, Tailwind CSS, Electron, Unity</p></div>
+<div class="gr"><h3 data-en="Data and DevOps">Datos y DevOps</h3><p>PostgreSQL, PostGIS, MongoDB, Supabase, Firebase, SQLite, Docker, Nginx, Git, GitHub</p></div>
+<div class="gr"><h3 data-en="Tools">Herramientas</h3><p>Power BI, Jira, Claude Code, MCP</p></div></div></section>
+
+<style>
+#contacto>.in{display:block}#contacto h2{font-size:clamp(48px,8vw,104px);letter-spacing:-.05em}#correo{display:inline-block;font-weight:700;font-size:clamp(19px,2.9vw,38px);letter-spacing:-.03em;margin:30px 0 34px;overflow-wrap:anywhere;text-decoration-color:var(--oro);text-decoration-thickness:3px;text-underline-offset:8px;user-select:text}#contacto .nota{margin-top:40px}
+</style>
+<section class="sala" id="contacto"><div class="in"><h2 data-en="Let's talk">Conversemos</h2><a id="correo" href="mailto:benjamin.ardiles.jofre@gmail.com">benjamin.ardiles.jofre@gmail.com</a><div class="acc"><button class="lleno" id="copiar" data-en="Copy email">Copiar correo</button><a class="btn" href="https://github.com/benjardiles">GitHub</a><a class="btn" href="https://www.linkedin.com/in/benjaminardilesjofre">LinkedIn</a></div><p class="nota">Benjamín Ardiles Jofré, Coquimbo, Chile</p></div></section>
+</div></main>
 
 <script>
 {
 const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const azar=(s=>()=>(s=s*16807%2147483647)/2147483647)(77),col=['#f6c700','#f4f3ef','#8c8b86','#f6c700','#d9d7d0','#6d6c68','#f4f3ef','#b5b4ae'];
+const animar=(el,f)=>{let id=0,t=0;const paso=n=>{f(Math.min((n-t)/1000,.05));t=n;id=requestAnimationFrame(paso)};const vista=new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting){t=performance.now();id=requestAnimationFrame(paso)}});vista.observe(el)};
+const ajustar=c=>{const r=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return[x,w,h]};
 
-/* Portada: cinco pistas de circuito que también son un pentagrama. Cada punto suena al tocarlo */
+/* Idioma: el texto fijo lleva su versión en data-en; el que cambia usa t(). Agrega #en al enlace para abrir en inglés */
+const EN={'Vehículos detenidos: ':'Stopped vehicles: ',
+'Cambio de pantalla':'Screen replacement','Batería que no carga':'Battery not charging','Puerto de carga suelto':'Loose charging port','Cámara borrosa':'Blurry camera','Pantalla':'Screen','Batería':'Battery','Conector':'Connector','Cámara':'Camera','Usa: ':'Uses: ','Listo, cliente avisado':'Done, customer notified','Al terminar, el repuesto se descuenta del stock.':'When you finish, the part is deducted from stock.','Repuesto descontado: ':'Part deducted: ','. Queda ':'. Left: ',
+'Voz':'Vocals','Guitarra':'Guitar','Bajo':'Bass','Batería ':'Drums','Teclado':'Keyboard','No puede':'Not available','Toca a quienes van a participar.':'Tap the people who will play.',' en la banda. Dale a Tocar.':' in the band. Press Play.','Sonando…':'Playing…','Tocar':'Play','Detener':'Stop','Vie 8 ene':'Fri, Jan 8','Vie 15 ene':'Fri, Jan 15','Vie 22 ene':'Fri, Jan 22','Correo copiado':'Email copied','Selecciona el correo y cópialo':'Select the email and copy it','Copiar correo':'Copy email'};
+let lang='es';const t=x=>lang==='en'?EN[x]??x:x,alCambiar=[];
+const fijos=[...document.querySelectorAll('[data-en]')].map(e=>{const a=e.hasAttribute('aria-label');return{e,a,es:a?e.getAttribute('aria-label'):e.textContent}});
+const poner=l=>{lang=l;document.documentElement.lang=l;for(const{e,a,es}of fijos){const v=l==='en'?e.dataset.en:es;a?e.setAttribute('aria-label',v):e.textContent=v}for(const b of $('idioma').children)b.setAttribute('aria-pressed',b.dataset.l===l);alCambiar.forEach(f=>f())};
+$('idioma').onclick=e=>{const b=e.target.closest('button');if(!b)return;poner(b.dataset.l);try{localStorage.setItem('idioma',lang)}catch{}};
+
+/* ---------- Recorrido ---------- */
+// [id, columna, fila, desplazamiento x, desplazamiento y]
+const P=[['inicio',0,0,0,0],['transito',1,0,0,0],['cellbits',1,1,110,0],['young-bridge',2,1,110,-70],['mas-proyectos',2,0,60,-80],['experiencia',3,0,60,0],['tecnologias',3,1,0,20],['contacto',4,1,0,-60]].map(([id,c,f,ox,oy])=>({id,c,f,ox,oy,el:$(id)}));
+const M=$('mundo'),main=document.querySelector('main'),NAV=68,BAR=0,G=170,vistas=new Set(['inicio']);let W=0,H=0,cam={x:0,y:0,s:1},act=0,viaje=0,mapa=false,andando=false;
+const pintar=()=>{const cy=NAV+(innerHeight-NAV-BAR)/2;M.style.transform=`translate(${innerWidth/2-cam.x*cam.s}px,${cy-cam.y*cam.s}px) scale(${cam.s})`};
+const centro=p=>({x:p.x+W/2,y:p.y+H/2,s:1});
+const volar=(b,ms=1000,fin)=>{cancelAnimationFrame(viaje);const a={...cam},t0=performance.now(),lejania=Math.min(Math.hypot(b.x-a.x,b.y-a.y)/(W*3),1),baja=a.s===1&&b.s===1?.12+.3*lejania:0;andando=true;if(quieto)ms=1;
+ const f=n=>{const q=Math.min((n-t0)/ms,1),e=q<.5?4*q**3:1-(-2*q+2)**3/2;cam={x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,s:(a.s+(b.s-a.s)*e)*(1-baja*Math.sin(Math.PI*e))};pintar();if(q<1)viaje=requestAnimationFrame(f);else{cam={...b};pintar();andando=false;fin?.()}};viaje=requestAnimationFrame(f)};
+
+const estado=()=>{const p=P[act];vistas.add(p.id);P.forEach((q,i)=>q.el.classList.toggle('on',i===act));document.querySelectorAll('#ruta g').forEach((g,i)=>g.classList.toggle('ya',vistas.has(P[i].id)&&vistas.has(P[i+1].id)));
+ const grupo={cellbits:'transito','young-bridge':'transito','mas-proyectos':'transito'}[p.id]||p.id;document.querySelectorAll('nav>a').forEach(a=>a.classList.toggle('on',a.hash==='#'+grupo&&p.id!=='inicio'))};
+const ir=(i,ms)=>{act=(i+P.length)%P.length;if(!mapa){P[act].el.scrollIntoView({behavior:quieto?'auto':'smooth'});return}P[act].el.scrollTop=0;estado();const d=Math.hypot(P[act].x+W/2-cam.x,P[act].y+H/2-cam.y);volar(centro(P[act]),ms??(700+Math.min(d/6,700)));try{history.replaceState(null,'','#'+P[act].id)}catch{}};
+const armar=()=>{const antes=mapa;mapa=innerWidth>=800&&innerHeight>=600;document.body.classList.toggle('mapa',mapa);document.body.classList.toggle('lista',!mapa);
+ if(!mapa){M.style.transform='';P.forEach(p=>p.el.style.left=p.el.style.top='');return}
+ W=Math.min(innerWidth-72,1240);H=Math.min(innerHeight-NAV-64,800);document.documentElement.style.setProperty('--W',W+'px');document.documentElement.style.setProperty('--H',H+'px');
+ P.forEach(p=>{p.x=p.c*(W+G)+p.ox;p.y=p.f*(H+G)+p.oy;p.el.style.left=p.x+'px';p.el.style.top=p.y+'px'});
+ // pistas entre paradas: cinco líneas que doblan en 45 grados
+ let h='';for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],hz=a.c!==b.c,sg=hz?Math.sign(b.c-a.c):Math.sign(b.f-a.f);let g='';for(let k=-2;k<=2;k++){const e=k*16;let u0,u1,v0,v1;if(hz){u0=a.x+(sg>0?W:0);u1=b.x+(sg>0?0:W);const y=(Math.max(a.y,b.y)+Math.min(a.y,b.y)+H)/2;v0=y+(a.y-b.y)/2+e;v1=y+(b.y-a.y)/2+e}else{u0=a.y+(sg>0?H:0);u1=b.y+(sg>0?0:H);const x=(a.x+b.x+W)/2;v0=x+(a.x-b.x)/2+e;v1=x+(b.x-a.x)/2+e}
+   const dv=v1-v0,m=(u0+u1)/2-sg*Math.abs(dv)/2-sg*Math.sign(dv)*e*.414,q=m+sg*Math.abs(dv),pt=(u,v)=>hz?`${u} ${v}`:`${v} ${u}`;g+=`<path d="M${pt(u0,v0)}L${pt(m,v0)}L${pt(q,v1)}L${pt(u1,v1)}"/>`;if(i&&k%2===0){const cu=k===0?(m+q)/2:k<0?(u0+m)/2:(q+u1)/2,cv=k===0?(v0+v1)/2:k<0?v0:v1;g+=`<circle ${hz?`cx="${cu}" cy="${cv}"`:`cx="${cv}" cy="${cu}"`} r="7"/>`}}h+=`<g>${i?g:''}</g>`}$('ruta').innerHTML=h;
+ cancelAnimationFrame(viaje);andando=false;cam=centro(P[act]);pintar();estado();if(!antes)scrollTo(0,0)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const i=P.findIndex(p=>'#'+p.id===a.hash);if(i<0)return;e.preventDefault();ir(i)});
+const alHash=()=>{const h=location.hash.slice(1);if(h==='en'||h==='es')poner(h);const i=P.findIndex(p=>p.id===h);if(i>=0&&i!==act)ir(i)};addEventListener('hashchange',alHash);
+// rueda: un gesto avanza una parada; antes se desplaza el contenido si la parada lo necesita
+let ultima=0,suma=0,libre=true;main.addEventListener('wheel',e=>{if(!mapa||e.ctrlKey)return;const s=e.target.closest('.sala'),d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(s&&s.scrollHeight>s.clientHeight+4&&(d>0?s.scrollTop+s.clientHeight<s.scrollHeight-3:s.scrollTop>2))return;e.preventDefault();const n=performance.now();if(n-ultima>160){suma=0;libre=true}ultima=n;if(andando||!libre  )return;suma+=d;if(Math.abs(suma)>40){libre=false;const j=act+Math.sign(suma);if(j>=0&&j<P.length)ir(j)}},{passive:false});
+// en pantallas táctiles, deslizar el dedo avanza o retrocede
+let toque=null;main.addEventListener('pointerdown',e=>{if(mapa&&e.pointerType==='touch')toque={x:e.clientX,y:e.clientY}});addEventListener('pointerup',e=>{if(!toque)return;const dx=e.clientX-toque.x,dy=e.clientY-toque.y,d=Math.abs(dx)>Math.abs(dy)?dx:dy;toque=null;if(Math.abs(d)>50){const j=act-Math.sign(d);if(j>=0&&j<P.length)ir(j)}});
+addEventListener('keydown',e=>{if(!mapa||e.target.closest('textarea,input'))return;if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();if(act<P.length-1)ir(act+1)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();if(act)ir(act-1)}});
+main.addEventListener('scroll',()=>{if(mapa)main.scrollLeft=main.scrollTop=0});main.addEventListener('focusin',e=>{if(!mapa)return;const i=P.findIndex(p=>p.el.contains(e.target));if(i>=0&&i!==act&&e.target.matches(':focus-visible'))ir(i)});
+addEventListener('resize',armar);
+
+const Z={'#222221':'#e6e8e8','#2b2b29':'#f4f5f5','#3a3a37':'#cfd4d6','#45443f':'#bcc3c6','#333331':'#dadedf','#151514':'#4b5154','#f6c700':'#f4bf1a','#8c8b86':'#9aa2a6','#6d6c68':'#23282b','#f4f3ef':'#fff','#d9d7d0':'#d5dadc','#b5b4ae':'#c3c9cb'},q=h=>Z[h]||h;
+/* ---------- Cruce ---------- */
+{const c=$('cruce'),K=64,autos=[];let verde='h',fase=0,prox=null;
+ const luz=e=>prox?(e===verde&&fase>0?'a':'r'):e===verde?'v':'r';
+ [['h',1,8],['h',-1,8],['v',1,4],['v',-1,4]].forEach(([e,d,n])=>{for(let i=0;i<n;i++)autos.push({e,d,s:-90-i*125-azar()*40,v:80,k:col[(autos.length*3)%8],m:70+azar()*30,L:azar()>.82?66:38})});
+ const paso=dt=>{const[x,w,h]=ajustar(c),cx=w/2,cy=h/2;
+  if(prox){fase-=dt;if(fase<-.9){verde=prox;prox=null}}
+  // s = distancia recorrida respecto del centro del cruce
+  let quietos=0;for(const a of autos){const semi=(a.e==='h'?w:h)/2;let lib=1e4;const freno=-K-14-a.L/2;
+   if(luz(a.e)!=='v'&&a.s<=freno+4&&!(luz(a.e)==='a'&&freno-a.s<30&&a.v>40))lib=freno-a.s;
+   for(const b of autos)if(b!==a&&b.e===a.e&&b.d===a.d&&b.s>a.s)lib=Math.min(lib,b.s-a.s-(a.L+b.L)/2-12);
+   const meta=lib<2?0:Math.min(a.m,lib*1.5);a.v+=Math.max(-260*dt,Math.min(70*dt,meta-a.v));if(a.v<0||lib<1)a.v=0;a.s+=a.v*dt;
+   if(a.v<4&&a.s>-semi)quietos++;
+   if(a.s>semi+60){const cola=Math.min(...autos.filter(b=>b!==a&&b.e===a.e&&b.d===a.d).map(b=>b.s));a.s=Math.min(-semi-60,cola-110)-azar()*90}}
+  x.fillStyle=q('#222221');x.fillRect(0,0,w,h);
+  // manzanas
+  for(const i of[-1,1])for(const j of[-1,1]){x.fillStyle=q('#2b2b29');const bx=i<0?-20:cx+K+16,by=j<0?-20:cy+K+16,bw=cx-K+4,bh=cy-K+4;x.beginPath();x.roundRect(bx,by,bw,bh,16);x.fill();
+   for(let u=0;u*92<bw;u++){const px=i<0?cx-K-16-88-u*92:cx+K+28+u*92,ph=bh-34;x.fillStyle=q('#10242b2e');x.fillRect(px+6,by+(j<0?6:18),78,ph);x.fillStyle=q(['#3a3a37','#45443f','#333331'][(u+i+j*2+9)%3]);x.fillRect(px,by+(j<0?0:12),78,ph);x.fillStyle=q('#ffffff14');x.fillRect(px+8,by+(j<0?ph-20:20),62,12)}}
+  x.fillStyle=q('#151514');x.fillRect(0,cy-K,w,K*2);x.fillRect(cx-K,0,K*2,h);
+  x.strokeStyle=q('#f6c700');x.lineWidth=3;x.setLineDash([20,16]);x.beginPath();x.moveTo(0,cy);x.lineTo(cx-K-20,cy);x.moveTo(w,cy);x.lineTo(cx+K+20,cy);x.moveTo(cx,0);x.lineTo(cx,cy-K-20);x.moveTo(cx,h);x.lineTo(cx,cy+K+20);x.stroke();x.setLineDash([]);
+  x.fillStyle=q('#fff');for(let i=-K+8;i<K-6;i+=17){x.fillRect(cx-K-13,cy+i,12,9);x.fillRect(cx+K+1,cy+i,12,9);x.fillRect(cx+i,cy-K-13,9,12);x.fillRect(cx+i,cy+K+1,9,12)}
+  for(const a of autos){x.save();x.translate(cx,cy);if(a.e==='v')x.rotate(Math.PI/2);if(a.d<0)x.rotate(Math.PI);x.translate(a.s,32);
+   x.fillStyle=q('#0004');x.beginPath();x.roundRect(-a.L/2+3,-8,a.L,22,6);x.fill();x.fillStyle=q(a.k);x.beginPath();x.roundRect(-a.L/2,-11,a.L,22,6);x.fill();
+   x.fillStyle=q('#151514');if(a.L>50){x.fillRect(a.L/2-13,-9,7,18);x.fillStyle=q('#ffffff66');x.fillRect(-a.L/2+8,-7,32,14)}else{x.fillRect(4,-9,6,18);x.fillRect(-14,-8,5,16)}
+   x.fillStyle=q('#fff6c9');x.fillRect(a.L/2-3,-9,3,5);x.fillRect(a.L/2-3,4,3,5);if(a.v<8){x.fillStyle=q('#ff3b2f');x.fillRect(-a.L/2,-9,3,6);x.fillRect(-a.L/2,3,3,6)}x.restore()}
+  for(const[lx,ly,e]of[[-K-34,K+30,'h'],[K+34,-K-30,'h'],[-K-34,-K-30,'v'],[K+34,K+30,'v']]){x.fillStyle=q('#000');x.beginPath();x.roundRect(cx+lx-34,cy+ly-13,68,26,13);x.fill();['r','a','v'].forEach((l,i)=>{x.fillStyle=luz(e)===l?{r:'#ff4b3e',a:'#ffc83d',v:'#3ddc84'}[l]:'#3f3e3a';x.beginPath();x.arc(cx+lx-20+i*20,cy+ly,7.5,0,7);x.fill()})}
+  const tx=t('Vehículos detenidos: ')+quietos;if($('espera').textContent!==tx)$('espera').textContent=tx};
+ for(let i=0;i<260;i++)paso(.05);alCambiar.push(()=>paso(0));
+ const cambio=()=>{if(!prox){prox=verde==='h'?'v':'h';fase=1.1}};
+ if(quieto){$('cambiar').onclick=()=>{cambio();for(let i=0;i<120;i++)paso(.05)};const rc=new ResizeObserver(()=>paso(0));rc.observe(c)}else{$('cambiar').onclick=cambio;animar(c,paso)}}
+
+
+/* ---------- Taller ---------- */
+{const base=()=>({o:[['Cambio de pantalla','Pantalla',0],['Batería que no carga','Batería',0],['Puerto de carga suelto','Conector',0],['Cámara borrosa','Cámara',0]],s:{Pantalla:5,'Batería':3,Conector:6,'Cámara':2}});let d=base(),ult=null;
+ const ver=()=>{$('ordenes').innerHTML=d.o.map(([n,r,k],i)=>`<button data-i="${i}" ${k?'disabled class="ok"':''}>${t(n)}<span>${k?t('Listo, cliente avisado'):t('Usa: ')+t(r).toLowerCase()}</span></button>`).join('');
+  $('stock').innerHTML=Object.entries(d.s).map(([n,q])=>`<div class="${q<=2?'bajo':''}">${t(n)}<b>${q}</b><i>${[0,1,2,3,4,5].map(j=>`<u class="${j<q?'y':''}"></u>`).join('')}</i></div>`).join('');$('avisoT').textContent=ult?t('Repuesto descontado: ')+t(ult).toLowerCase()+t('. Queda ')+d.s[ult]+'.':t('Al terminar, el repuesto se descuenta del stock.')};
+ $('ordenes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=d.o[b.dataset.i];o[2]=1;d.s[o[1]]--;ult=o[1];ver();$('ordenes').querySelector('button:not(:disabled)')?.focus({preventScroll:true})};$('otravez').onclick=()=>{d=base();ult=null;ver()};ver();alCambiar.push(ver)}
+
+/* ---------- Banda ---------- */
+{const F=['Vie 8 ene','Vie 15 ene','Vie 22 ene'],I=[['Ana','Voz',[0,1]],['Luis','Guitarra',[0,1,2]],['Sofi','Bajo',[0,2]],['Tomás','Batería ',[0,1,2]],['Vale','Teclado',[1,2]]];let f=0,b=[[1,3],[],[]],au,sal,fin=0,sona=false;const parar=()=>{clearTimeout(fin);sal?.disconnect();sal=null;sona=false;ver()};
+ const ver=()=>{$('fechas').innerHTML=F.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===f}">${t(x)}</button>`).join('');$('gente').innerHTML=I.map(([n,r,d],i)=>`<button data-i="${i}" aria-pressed="${b[f].includes(i)}" ${d.includes(f)?'':'disabled'}>${n}<span>${d.includes(f)?t(r):t('No puede')}</span></button>`).join('');$('tocar').disabled=!b[f].length&&!sona;$('tocar').textContent=t(sona?'Detener':'Tocar');$('avisoB').textContent=sona?t('Sonando…'):b[f].length?b[f].length+t(' en la banda. Dale a Tocar.'):t('Toca a quienes van a participar.')};
+ const nota=(h,ini,dur,tipo,v)=>{const o=au.createOscillator(),g=au.createGain();o.type=tipo;o.frequency.value=h;g.gain.setValueAtTime(.0001,ini);g.gain.exponentialRampToValueAtTime(v,ini+.015);g.gain.exponentialRampToValueAtTime(.0001,ini+dur);o.connect(g).connect(sal);o.start(ini);o.stop(ini+dur+.05)};
+ const ruido=(ini,dur,v,hz)=>{const n=au.sampleRate*dur|0,bf=au.createBuffer(1,n,au.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=au.createBufferSource(),q=au.createBiquadFilter(),g=au.createGain();s.buffer=bf;q.type='highpass';q.frequency.value=hz;g.gain.value=v;s.connect(q).connect(g).connect(sal);s.start(ini)};
+ const T=.27,ac=[[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,196,246.9]];
+ $('tocar').onclick=()=>{if(sona){parar();return}try{au??=new AudioContext();au.resume?.();sal=au.createGain();sal.connect(au.destination);const z=au.currentTime+.08,q=b[f];for(let c=0;c<4;c++)for(let p=0;p<8;p++){const x=z+(c*8+p)*T,a=ac[c];
+   if(q.includes(3)){if(p%4===0)nota(62,x,.2,'sine',.4);if(p%4===2)ruido(x,.13,.16,1400);ruido(x,.04,.05,7000)}if(q.includes(2)&&p%2===0)nota(a[0]/2,x,.42,'triangle',.22);if(q.includes(1))nota(a[[0,1,2,1][p%4]]*2,x,.34,'triangle',.09);if(q.includes(4)&&p===0)a.forEach(h=>nota(h,x,T*7.6,'sine',.07));if(q.includes(0)&&[0,3,6].includes(p))nota(a[[2,1,0][p/3]]*2,x,.7,'sine',.12)}
+   sona=true;ver();clearTimeout(fin);fin=setTimeout(parar,32*T*1000+500)}catch{}};
+ $('fechas').onclick=e=>{const q=e.target.closest('button');if(!q)return;f=+q.dataset.i;ver();$('fechas').children[f].focus({preventScroll:true})};$('gente').onclick=e=>{const q=e.target.closest('button');if(!q)return;const i=+q.dataset.i;b[f]=b[f].includes(i)?b[f].filter(j=>j!==i):[...b[f],i];ver();$('gente').children[i].focus({preventScroll:true})};ver();alCambiar.push(ver)}
+
+/* Portada: cinco pistas de circuito */
 {const g=$('pistas'),ns='http://www.w3.org/2000/svg',crea=(t,a)=>{const n=document.createElementNS(ns,t);for(const k in a)n.setAttribute(k,a[k]);g.append(n);return n};
  // [pista, posición horizontal de 0 a 1]
- const notas=[[3,.06],[1,.13],[2,.2],[0,.27],[4,.34],[2,.41],[1,.48],[3,.55],[0,.8],[2,.86],[1,.93]],tonos=[659.25,587.33,523.25,440,392];let pistas=[],puntos=[],au,id=0,t0=0;
- const tocar=i=>{try{au??=new AudioContext();const o=au.createOscillator(),v=au.createGain(),n=au.currentTime;o.type='triangle';o.frequency.value=tonos[i];v.gain.setValueAtTime(.0001,n);v.gain.exponentialRampToValueAtTime(.16,n+.015);v.gain.exponentialRampToValueAtTime(.0001,n+1.1);o.connect(v).connect(au.destination);o.start(n);o.stop(n+1.2)}catch{}};
- const armar=()=>{const w=g.clientWidth,h=g.clientHeight,e=w<640?17:22,d=Math.min(w*.13,h*.26),x0=w*.62,y0=h-e*4-Math.max(38,h*.07);g.replaceChildren();pistas=[];puntos=[];
-  for(let i=0;i<5;i++){const y=y0+i*e,x=x0+i*e*.414,D=`M-10 ${y}H${x}l${d} ${-d}H${w+10}`;crea('path',{class:'t',d:D});const s=crea('path',{class:'s',d:D}),L=s.getTotalLength();s.setAttribute('stroke-dasharray',`70 ${L+90}`);s.setAttribute('stroke-dashoffset',90);pistas.push({s,L,x,y})}
-  for(const[i,f]of notas){const q=pistas[i],x=f*w,alto=x>q.x+d,y=alto?q.y-d:q.y;if(x>q.x-8&&!alto)continue;const c=crea('circle',{cx:x,cy:y,r:e*.36});c.onclick=()=>{tocar(i);puntos.find(p=>p.c===c).luz=1;if(quieto){c.style.fill='var(--oro)';setTimeout(()=>c.style.fill='',500)}};puntos.push({c,i,s:x+10+(alto?d*(Math.SQRT2-1):0),luz:0})}};
- let ant=0;const paso=n=>{t0||=n;const dt=Math.min((n-ant)/1000,.05),t=(n-t0)/1000;ant=n;
-  pistas.forEach((q,i)=>{const pos=((t*190+[0,900,420,1500,1150][i])%2300)-70;q.pos=pos+70;q.s.setAttribute('stroke-dashoffset',-pos);q.s.style.opacity=pos>q.L?0:.9});
-  for(const p of puntos){const k=pistas[p.i].pos-p.s;if(k>0&&k<12)p.luz=1;p.luz=Math.max(0,p.luz-dt*.7);p.c.style.fill=`color-mix(in srgb,var(--oro) ${p.luz*100}%,var(--hondo))`;p.c.style.stroke=`color-mix(in srgb,var(--oro) ${p.luz*100}%,#6a6a6a)`}id=requestAnimationFrame(paso)};
- const ro=new ResizeObserver(armar);ro.observe(g);armar();if(!quieto){const v=new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting)id=requestAnimationFrame(paso)});v.observe(g)}}
+ const notas=[[3,.06],[1,.13],[2,.2],[0,.27],[4,.34],[2,.41],[1,.48],[3,.55],[0,.8],[2,.86],[1,.93]];let pistas=[];
+ const armar=()=>{const w=g.clientWidth,h=g.clientHeight,e=w<640?17:22,d=Math.min(w*.13,h*.26),x0=w*.62,y0=h-e*4-Math.max(38,h*.07);g.replaceChildren();pistas=[];
+  for(let i=0;i<5;i++){const y=y0+i*e,x=x0+i*e*.414,D=`M-10 ${y}H${x}l${d} ${-d}H${w+10}`;crea('path',{class:'t',d:D});pistas.push({x,y})}
+  for(const[i,f]of notas){const q=pistas[i],x=f*w,alto=x>q.x+d,y=alto?q.y-d:q.y;if(x>q.x-8&&!alto)continue;crea('circle',{cx:x,cy:y,r:e*.36})}};
+ const ro=new ResizeObserver(armar);ro.observe(g);armar();}
 
-/* Idioma: cada elemento lleva su texto en inglés en data-en. Agrega #en al enlace para abrir en inglés */
-const E=[...document.querySelectorAll('[data-en]')].map(e=>{const a=e.hasAttribute('aria-label');return{e,a,es:a?e.getAttribute('aria-label'):e.textContent}});let lang='es';
-const poner=l=>{lang=l;document.documentElement.lang=l;for(const{e,a,es}of E){const v=l==='en'?e.dataset.en:es;a?e.setAttribute('aria-label',v):e.textContent=v}for(const b of $('idioma').children)b.setAttribute('aria-pressed',b.dataset.l===l)};
-$('idioma').onclick=e=>{const b=e.target.closest('button');if(!b)return;poner(b.dataset.l);try{localStorage.setItem('idioma',lang)}catch{}};
-const deEnlace=()=>/^#(en|es)$/.test(location.hash)?location.hash.slice(1):null;addEventListener('hashchange',()=>{const l=deEnlace();if(l)poner(l)});
-let l0=deEnlace();try{l0??=localStorage.getItem('idioma')}catch{}if(l0==='en')poner('en');
-$('copiar').onclick=async()=>{const b=$('copiar'),en=lang==='en';try{await navigator.clipboard.writeText('benjamin.ardiles.jofre@gmail.com');b.textContent=en?'Email copied':'Correo copiado'}catch{b.textContent=en?'Select the email and copy it':'Selecciona el correo y cópialo'}setTimeout(()=>b.textContent=lang==='en'?'Copy email':'Copiar correo',2500)};
+$('copiar').onclick=async()=>{const b=$('copiar');try{await navigator.clipboard.writeText('benjamin.ardiles.jofre@gmail.com');b.textContent=t('Correo copiado')}catch{b.textContent=t('Selecciona el correo y cópialo')}setTimeout(()=>b.textContent=t('Copiar correo'),2500)};
+const h0=location.hash.slice(1),i0=P.findIndex(p=>p.id===h0);let l0=h0==='en'||h0==='es'?h0:null;try{l0??=localStorage.getItem('idioma')}catch{}
+if(i0>0)act=i0;armar();if(l0==='en')poner('en');if(!mapa&&i0>0)P[i0].el.scrollIntoView();document.fonts?.ready.then(()=>{if(mapa&&!andando)pintar()});
 }
 </script>
 </body>
